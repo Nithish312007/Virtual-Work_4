@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuoteFlow | Daily Inspiration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">✦ QuoteFlow</div>
+    <span class="tagline">WORDS THAT INSPIRE</span>
+</header>
+
+<main>
+    <section class="hero">
+        <span class="label">YOUR DAILY DOSE OF INSPIRATION</span>
+        <h1>Find words that<br><span>move you.</span></h1>
+        <p>Discover meaningful thoughts from inspiring minds.</p>
+
+        {% if request.args.get('error') %}
+            <div class="error">{{ request.args.get('error') }}</div>
+        {% endif %}
+
+        <div class="quote-card">
+            <div class="quote-symbol">“</div>
+
+            {% if current_quote %}
+                <h2>{{ current_quote['quote'] }}</h2>
+                <p class="author">— {{ current_quote['author'] }}</p>
+            {% else %}
+                <h2>Your next inspiration is just one click away.</h2>
+                <p class="author">— QuoteFlow</p>
+            {% endif %}
+
+            <form action="/generate" method="POST">
+                <button type="submit">✦ Generate New Quote</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="history">
+        <div class="history-heading">
+            <div>
+                <span class="label">YOUR COLLECTION</span>
+                <h2>Quote History</h2>
+            </div>
+            <span class="count">{{ history|length }} SAVED</span>
+        </div>
+
+        {% if history %}
+            <div class="history-list">
+                {% for item in history %}
+                <div class="history-item">
+                    <span class="small-quote">“</span>
+                    <div class="history-content">
+                        <p>{{ item['quote'] }}</p>
+                        <span>— {{ item['author'] }}</span>
+                        <small>{{ item['created_at'] }}</small>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <form action="/clear" method="POST"
+                  onsubmit="return confirm('Clear all quote history?')">
+                <button class="clear-btn" type="submit">Clear History</button>
+            </form>
+        {% else %}
+            <div class="empty">
+                <span>📖</span>
+                <p>No quotes saved yet.</p>
+                <small>Generate your first quote to begin your collection.</small>
+            </div>
+        {% endif %}
+    </section>
+</main>
+
+<footer>Made with ♥ and inspiration | QuoteFlow</footer>
+
+</body>
+</html>

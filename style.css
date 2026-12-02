@@ -1,0 +1,208 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f6f3ed;
+    color: #252d40;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 9%;
+    border-bottom: 1px solid #e5dfd3;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.tagline, .label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #a17b52;
+    font-weight: bold;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 65px 20px;
+}
+
+.hero {
+    text-align: center;
+}
+
+h1 {
+    font-size: 52px;
+    margin: 18px 0;
+    line-height: 1.15;
+}
+
+h1 span {
+    color: #b1875c;
+}
+
+.hero > p {
+    color: #858585;
+    margin-bottom: 35px;
+}
+
+.quote-card {
+    background: white;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px #3333330c;
+}
+
+.quote-symbol {
+    font-family: Georgia, serif;
+    font-size: 75px;
+    color: #c29b70;
+    height: 65px;
+}
+
+.quote-card h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    line-height: 1.6;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.author {
+    color: #a17b52;
+    margin: 15px 0 25px;
+}
+
+button {
+    background: #252d40;
+    color: white;
+    border: none;
+    padding: 14px 27px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #a17b52;
+    transform: translateY(-2px);
+}
+
+.history {
+    margin-top: 65px;
+}
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.history-heading h2 {
+    margin-top: 8px;
+    font-size: 27px;
+}
+
+.count {
+    font-size: 11px;
+    color: #a17b52;
+    font-weight: bold;
+}
+
+.history-list {
+    display: grid;
+    gap: 15px;
+}
+
+.history-item {
+    display: flex;
+    gap: 15px;
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.small-quote {
+    font-size: 35px;
+    color: #b1875c;
+}
+
+.history-content p {
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.history-content span {
+    color: #a17b52;
+    font-size: 13px;
+}
+
+.history-content small {
+    display: block;
+    color: #999;
+    margin-top: 8px;
+}
+
+.clear-btn {
+    margin-top: 20px;
+    background: #96534b;
+}
+
+.empty {
+    text-align: center;
+    background: white;
+    padding: 40px 15px;
+    border-radius: 12px;
+    color: #888;
+}
+
+.empty span {
+    font-size: 35px;
+}
+
+.empty p {
+    margin: 12px 0;
+    color: #252d40;
+}
+
+.error {
+    color: #b33;
+    margin-bottom: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #999;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    h1 {
+        font-size: 38px;
+    }
+
+    .quote-card {
+        padding: 25px 18px;
+    }
+
+    .quote-card h2 {
+        font-size: 21px;
+    }
+
+    header {
+        padding: 20px;
+    }
+}
